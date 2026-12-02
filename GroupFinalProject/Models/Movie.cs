@@ -30,5 +30,12 @@ namespace GroupFinalProject.Models
         public int StudioID { get; set; }
 
         public Studio? Studio { get; set; }
+
+        public bool IsFeatured { get; set; }
+
+        public bool IsAnticipated { get; set; }
+
+        public DateTime? ReleaseDate { get; set; }
+
     }
 }
