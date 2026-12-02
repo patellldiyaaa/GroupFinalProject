@@ -1,0 +1,114 @@
+﻿@{
+    ViewData["Title"] = "Genre Guide";
+
+    var genres = new[]
+{
+    (
+        Name: "Action",
+        Theme: "action",
+        Description: "Action movies put characters in physical danger and keep the story moving through chases, fights, and narrow escapes. The tension often comes from watching someone make split-second decisions while the odds keep getting worse.",
+        ExampleMovie: "Top Gun"
+    ),
+    (
+        Name: "Comedy",
+        Theme: "comedy",
+        Description: "Comedies find humor in things like awkward conversations, exaggerated personalities, and plans that go completely wrong. Some build jokes around everyday situations, while others get laughs by making an absurd situation feel normal.",
+        ExampleMovie: "White Chicks"
+    ),
+    (
+        Name: "Drama",
+        Theme: "drama",
+        Description: "Dramas focus on how people respond to difficult situations, from family conflict to loss or pressure to succeed. A quiet conversation or a single choice can change a relationship and shape the rest of the story.",
+        ExampleMovie: "Whiplash"
+    ),
+    (
+        Name: "Romantic Comedy",
+        Theme: "romcom",
+        Description: "Romantic comedies follow a developing relationship and find humor in the awkward moments along the way. An unexpected first meeting, a misunderstanding, or a clash of personalities can keep the audience wondering how the couple will get together.",
+        ExampleMovie: "Crazy Rich Asians"
+    ),
+    (
+        Name: "Horror",
+        Theme: "horror",
+        Description: "Horror movies build fear by making the audience anticipate danger, even before they know exactly what the threat is. Silence, unsettling sounds, and familiar places that suddenly feel unsafe can make a scene scary long before anything happens.",
+        ExampleMovie: "Hereditary"
+    ),
+    (
+        Name: "Science Fiction",
+        Theme: "scifi",
+        Description: "Science fiction often starts with a what-if question about science, technology, or life beyond Earth. The story explores what that possibility would change, from how people communicate to how they understand time or make decisions.",
+        ExampleMovie: "Interstellar"
+    )
+};
+}
+
+<style>
+    .genre-cover {
+        min-height: 165px;
+        padding: 1.25rem;
+        display: grid;
+        place-content: center;
+        gap: .5rem;
+        text-align: center;
+        color: white;
+    }
+
+    .genre-action {
+        background-color: #e77a1e;
+        color: #773f0e;
+    }
+
+    .genre-comedy {
+        background-color: #f1d009;
+        color: #877505;
+    }
+
+    .genre-drama {
+        background-color: #684482;
+        color: #382445;
+    }
+
+    .genre-romcom {
+        background-color: #e260cd;
+        color: #80186f;
+    }
+
+    .genre-horror {
+        background-color: #801827;
+        color: #440d15;
+    }
+
+    .genre-scifi {
+        background-color: #366d36;
+        color: #1f3f1f;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="bg-dark text-white text-center rounded p-5 mb-4">
+        <h1>Movie Genre Guide</h1>
+        <p class="lead mb-0">Find a movie that fits your mood.</p>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var genre in genres)
+        {
+            <div class="col-sm-6 col-lg-4">
+                <div class="card h-100 shadow-sm overflow-hidden">
+                    <div class="genre-cover genre-@genre.Theme">
+                        <h2 class="h4 fw-bold mb-0">@genre.Name</h2>
+                    </div>
+
+                    <div class="card-body d-flex flex-column">
+                        <p>@genre.Description</p>
+
+                        <div class="mt-auto pt-3 border-top">
+                            <h3 class="h6 fw-bold mb-1">Try: </h3>
+                            <p class="mb-0"><cite>@genre.ExampleMovie</cite></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
