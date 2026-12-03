@@ -1,8 +1,138 @@
-﻿@{
+﻿@model IEnumerable<GroupFinalProject.Models.Movie>
+@{
     ViewData["Title"] = "Home Page";
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="movie-home">
+
+    <section class="home-hero">
+
+        <span class="home-eyebrow">
+            WELCOME TO MOVIE HUB
+        </span>
+
+        <p>
+            Explore our favorite films, discover new movies,
+            and see which upcoming releases we're most
+            excited to watch.
+        </p>
+
+        <div class="home-buttons">
+
+            <a asp-controller="Movies"
+               asp-action="Favorites"
+               class="home-primary-button">
+                Favorite Movies
+            </a>
+
+            <a asp-controller="AnticipatedMovies"
+               asp-action="Index"
+               class="home-secondary-button">
+                Coming Soon
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="home-section">
+
+        <h2>Featured Movies</h2>
+
+        <p class="home-section-description">
+            A selection of movies from our collection.
+        </p>
+
+        @if (Model.Any())
+        {
+            <div class="featured-movie-grid">
+
+                @foreach (var movie in Model)
+                {
+                    <article class="featured-movie-card">
+
+                        @if (!string.IsNullOrWhiteSpace(movie.PosterURL))
+                        {
+                            <img src="@Url.Content(movie.PosterURL)"
+                                 alt="@movie.Title poster" />
+                        }
+                        else
+                        {
+                            <div class="home-poster-placeholder">
+                                Poster Coming Soon
+                            </div>
+                        }
+
+                        <div class="featured-movie-content">
+
+                            <h3>@movie.Title</h3>
+
+                            <p>
+                                @movie.ReleaseYear |
+                                @(movie.Genre?.GenreName ?? "Unknown Genre")
+                            </p>
+
+                            <p>
+                                Directed by
+                                @movie.Director?.FirstName
+                                @movie.Director?.LastName
+                            </p>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+        else
+        {
+            <p class="home-empty-message">
+                Featured movies will be added soon!
+            </p>
+        }
+
+    </section>
+
+    <section class="home-section">
+
+        <h2>Explore Our Website</h2>
+
+        <div class="home-explore-grid">
+
+            <a asp-controller="Movies"
+               asp-action="Favorites"
+               class="home-explore-card">
+
+                <span class="home-card-icon">★</span>
+                <h3>Favorite Movies</h3>
+                <p>Discover some of our favorite films.</p>
+
+            </a>
+
+            <a asp-controller="AnticipatedMovies"
+               asp-action="Index"
+               class="home-explore-card">
+
+                <span class="home-card-icon">▶</span>
+                <h3>Anticipated Movies</h3>
+                <p>Discover upcoming movies.</p>
+
+            </a>
+
+            <a asp-controller="Home"
+               asp-action="AboutUs"
+               class="home-explore-card">
+
+                <span class="home-card-icon">◎</span>
+                <h3>About Us</h3>
+                <p>Meet the team behind our website.</p>
+
+            </a>
+
+        </div>
+
+    </section>
+
 </div>

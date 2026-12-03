@@ -1,0 +1,188 @@
+﻿body {
+}
+
+.movie-home {
+    background-color: #10131a;
+    color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+    .movie-home .home-hero {
+        background: linear-gradient(135deg, #292e3b, #151821);
+        padding: 70px 40px;
+    }
+
+    .movie-home .home-eyebrow {
+        color: #e8b957;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 3px;
+    }
+
+    .movie-home .home-hero h1 {
+        font-size: clamp(36px, 5vw, 58px);
+        font-weight: bold;
+        margin: 20px 0;
+    }
+
+    .movie-home .home-hero p {
+        max-width: 700px;
+        color: #c5c7ce;
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+    .movie-home .home-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .movie-home .home-primary-button,
+    .movie-home .home-secondary-button {
+        display: inline-block;
+        padding: 12px 24px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+
+    .movie-home .home-primary-button {
+        background-color: #e8b957;
+        color: #10131a;
+    }
+
+        .movie-home .home-primary-button:hover {
+            background-color: #ffd47a;
+        }
+
+    .movie-home .home-secondary-button {
+        border: 1px solid #e8b957;
+        color: #e8b957;
+    }
+
+        .movie-home .home-secondary-button:hover {
+            background-color: #e8b957;
+            color: #10131a;
+        }
+
+    .movie-home .home-section {
+        padding: 35px;
+    }
+
+        .movie-home .home-section h2 {
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+    .movie-home .home-section-description {
+        color: #b8bbc4;
+        margin-bottom: 25px;
+    }
+
+    .movie-home .featured-movie-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 22px;
+    }
+
+    .movie-home .featured-movie-card {
+        background-color: #20242e;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: transform 0.2s;
+    }
+
+        .movie-home .featured-movie-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .movie-home .featured-movie-card img {
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            object-fit: cover;
+        }
+
+    .movie-home .home-poster-placeholder {
+        aspect-ratio: 2 / 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #343946;
+        color: #b8bbc4;
+    }
+
+    .movie-home .featured-movie-content {
+        padding: 18px;
+    }
+
+        .movie-home .featured-movie-content h3 {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .movie-home .featured-movie-content p {
+            color: #c5c7ce;
+            font-size: 14px;
+        }
+
+    .movie-home .home-explore-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-top: 25px;
+    }
+
+    .movie-home .home-explore-card {
+        background-color: #20242e;
+        border: 1px solid #343946;
+        border-radius: 10px;
+        padding: 25px;
+        color: white;
+        text-decoration: none;
+        text-align: center;
+        transition: 0.2s;
+    }
+
+        .movie-home .home-explore-card:hover {
+            border-color: #e8b957;
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        .movie-home .home-explore-card h3 {
+            font-size: 20px;
+        }
+
+        .movie-home .home-explore-card p {
+            color: #b8bbc4;
+            margin-bottom: 0;
+        }
+
+    .movie-home .home-card-icon {
+        display: block;
+        color: #e8b957;
+        font-size: 35px;
+        margin-bottom: 15px;
+    }
+
+    .movie-home .home-empty-message {
+        background-color: #20242e;
+        padding: 25px;
+        border-radius: 8px;
+        color: #b8bbc4;
+    }
+
+@media (max-width: 600px) {
+    .movie-home .home-hero {
+        padding: 40px 20px;
+    }
+
+    .movie-home .home-section {
+        padding: 25px 20px;
+    }
+}
