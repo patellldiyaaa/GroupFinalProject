@@ -13,5 +13,14 @@ namespace GroupFinalProject.Controllers
         {
             return View();
         }
+
+
+        [HttpGet("/Library")]
+        public IActionResult Library()
+        {
+            return View();
+        }
+
+
     }
 }

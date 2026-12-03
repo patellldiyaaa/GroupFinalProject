@@ -29,3 +29,33 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+.genre-action {
+    background-color: #e77a1e;
+    color: #773f0e;
+}
+
+.genre-comedy {
+    background-color: #f1d009;
+    color: #877505;
+}
+
+.genre-drama {
+    background-color: #684482;
+    color: #a179b8;
+}
+
+.genre-romcom {
+    background-color: #e260cd;
+    color: #80186f;
+}
+
+.genre-horror {
+    background-color: #801827;
+    color: #e26778;
+}
+
+.genre-scifi {
+    background-color: #366d36;
+    color: #8fc58f;
+}
