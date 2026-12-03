@@ -1,4 +1,4 @@
-﻿
+
 using System.ComponentModel.DataAnnotations;
 
 namespace GroupFinalProject.Models
@@ -36,6 +36,5 @@ namespace GroupFinalProject.Models
         public bool IsAnticipated { get; set; }
 
         public DateTime? ReleaseDate { get; set; }
-
     }
 }
