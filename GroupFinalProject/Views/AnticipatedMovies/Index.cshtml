@@ -1,0 +1,242 @@
+﻿@model IEnumerable<GroupFinalProject.Models.Movie>
+
+@{
+    ViewData["Title"] = "Anticipated Movies";
+
+    var movieDetails = new Dictionary<string, (string Description, string Reason)>(
+        StringComparer.OrdinalIgnoreCase)
+    {
+        {
+            "Movie Title1",
+            (
+                "Movie Description",
+                "Reason for Anticipation"
+            )
+        },
+        {
+            "Movie Title2",
+            (
+                "Movie Description",
+                "Reason for Anticipation"
+            )
+        },
+        {
+            "Movie Title3",
+            (
+                "Movie Description",
+                "Reason for Anticipation"
+            )
+        }
+    };
+}
+
+<link rel="stylesheet" href="~/css/anticipated.css" asp-append-version="true" />
+
+<div class="anticipated-page">
+
+    <section class="anticipated-header">
+
+        <span class="anticipated-eyebrow">
+            COMING SOON
+        </span>
+
+        <h1>Our Most Anticipated Movies</h1>
+
+        <p>
+            Discover the upcoming movies we're most excited
+            to experience on the big screen.
+        </p>
+
+    </section>
+
+    <section class="anticipated-movie-list">
+
+        @if (Model.Any())
+        {
+            foreach (var movie in Model)
+            {
+                <article class="anticipated-movie-card">
+
+                    <div class="anticipated-poster">
+
+                        @if (!string.IsNullOrWhiteSpace(movie.PosterURL))
+                        {
+                            <img src="@Url.Content(movie.PosterURL)"
+                                 alt="@movie.Title poster"
+                                 loading="lazy" />
+                        }
+                        else
+                        {
+                            <div class="anticipated-poster-placeholder">
+                                Poster Coming Soon
+                            </div>
+                        }
+
+                    </div>
+
+                    <div class="anticipated-movie-content">
+
+                        <span class="anticipated-release">
+
+                            @if (movie.ReleaseDate.HasValue)
+                            {
+                                @movie.ReleaseDate.Value.ToString("MMMM d, yyyy")
+                            }
+                            else if (movie.ReleaseYear > 0)
+                            {
+                                @($"Expected {movie.ReleaseYear}")
+                            }
+                            else
+                            {
+                                <span>Release Date TBA</span>
+                            }
+
+                        </span>
+
+                        <h2>@movie.Title</h2>
+
+                        <p class="anticipated-genre">
+                            @(movie.Genre?.GenreName ?? "Genre TBA")
+                        </p>
+
+                        <div class="anticipated-details">
+
+                            <p>
+                                <strong>Director:</strong>
+
+                                @if (movie.Director != null)
+                                {
+                                    @($"{movie.Director.FirstName} {movie.Director.LastName}")
+                                }
+                                else
+                                {
+                                    <span>TBA</span>
+                                }
+                            </p>
+
+                            <p>
+                                <strong>Studio:</strong>
+                                @(movie.Studio?.StudioName ?? "TBA")
+                            </p>
+
+                            <p>
+                                <strong>Runtime:</strong>
+
+                                @if (movie.Runtime > 0)
+                                {
+                                    @($"{movie.Runtime} minutes")
+                                }
+                                else
+                                {
+                                    <span>TBA</span>
+                                }
+                            </p>
+
+                            <p>
+                                <strong>Rating:</strong>
+
+                                @(string.IsNullOrWhiteSpace(movie.MPARating)
+                                    ? "Not Yet Rated"
+                                    : movie.MPARating)
+                            </p>
+
+                        </div>
+
+                        @if (movieDetails.TryGetValue(movie.Title, out var details))
+                        {
+                            <h3>About the Movie</h3>
+
+                            <p>@details.Description</p>
+
+                            <div class="anticipation-reason">
+
+                                <h3>Why We're Excited</h3>
+
+                                <p>@details.Reason</p>
+
+                            </div>
+                        }
+                        else
+                        {
+                            <h3>About the Movie</h3>
+
+                            <p>Description coming soon.</p>
+
+                            <div class="anticipation-reason">
+
+                                <h3>Why We're Excited</h3>
+
+                                <p>
+                                    We're looking forward to learning
+                                    more about this movie!
+                                </p>
+
+                            </div>
+                        }
+
+                    </div>
+
+                </article>
+            }
+        }
+        else
+        {
+            <div class="anticipated-empty-message">
+
+                <h2>More Movies Coming Soon!</h2>
+
+                <p>
+                    Check back later to see which upcoming
+                    movies we're looking forward to.
+                </p>
+
+            </div>
+        }
+
+    </section>
+
+    <div class="anticipated-footer">
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="anticipated-back-button">
+            Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+
+                    </div>
+
+                </article>
+            }
+        }
+        else
+        {
+            <div class="anticipated-empty-message">
+
+                <h2>More Movies Coming Soon!</h2>
+
+                <p>
+                    Check back later to see which upcoming
+                    movies we're looking forward to.
+                </p>
+
+            </div>
+        }
+
+    </section>
+
+    <div class="anticipated-footer">
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="anticipated-back-button">
+            Back to Home
+        </a>
+
+    </div>
+
+</div>

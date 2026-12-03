@@ -1,0 +1,186 @@
+﻿
+.anticipated-page {
+    background-color: #10131a;
+    color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+    .anticipated-page .anticipated-header {
+        text-align: center;
+        padding: 60px 25px;
+        background: linear-gradient(135deg, #292e3b, #151821);
+    }
+
+    .anticipated-page .anticipated-eyebrow {
+        color: #e8b957;
+        font-size: 13px;
+        letter-spacing: 3px;
+        font-weight: bold;
+    }
+
+    .anticipated-page .anticipated-header h1 {
+        font-size: clamp(32px, 5vw, 48px);
+        font-weight: bold;
+        margin: 18px 0;
+    }
+
+    .anticipated-page .anticipated-header p {
+        color: #c5c7ce;
+        font-size: 18px;
+    }
+
+    .anticipated-page .anticipated-movie-list {
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .anticipated-page .anticipated-movie-card {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        background-color: #20242e;
+        border: 1px solid #343946;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: border-color 0.2s;
+    }
+
+        .anticipated-page .anticipated-movie-card:hover {
+            border-color: #e8b957;
+        }
+
+    .anticipated-page .anticipated-poster {
+        background-color: #151821;
+    }
+
+        .anticipated-page .anticipated-poster img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            object-fit: cover;
+        }
+
+    .anticipated-page .anticipated-poster-placeholder {
+        aspect-ratio: 2 / 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #b8bbc4;
+        background-color: #343946;
+    }
+
+    .anticipated-page .anticipated-movie-content {
+        padding: 30px;
+    }
+
+    .anticipated-page .anticipated-release {
+        display: inline-block;
+        background-color: #e8b957;
+        color: #10131a;
+        font-weight: bold;
+        font-size: 13px;
+        padding: 6px 12px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+    }
+
+    .anticipated-page .anticipated-movie-content h2 {
+        font-size: 30px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .anticipated-page .anticipated-movie-content p {
+        color: #c5c7ce;
+        line-height: 1.6;
+    }
+
+    .anticipated-page .anticipated-movie-content .anticipated-genre {
+        color: #e8b957;
+        font-weight: bold;
+    }
+
+    .anticipated-page .anticipated-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 5px 20px;
+        margin: 20px 0;
+    }
+
+        .anticipated-page .anticipated-details p {
+            margin: 0;
+        }
+
+    .anticipated-page .anticipated-movie-content h3 {
+        font-size: 19px;
+        font-weight: bold;
+    }
+
+    .anticipated-page .anticipation-reason {
+        background-color: #151821;
+        border-left: 4px solid #e8b957;
+        border-radius: 5px;
+        padding: 20px;
+        margin-top: 25px;
+    }
+
+        .anticipated-page .anticipation-reason h3 {
+            color: #e8b957;
+        }
+
+        .anticipated-page .anticipation-reason p {
+            margin-bottom: 0;
+        }
+
+    .anticipated-page .anticipated-empty-message {
+        text-align: center;
+        background-color: #20242e;
+        padding: 40px 20px;
+        border-radius: 10px;
+    }
+
+        .anticipated-page .anticipated-empty-message p {
+            color: #c5c7ce;
+        }
+
+    .anticipated-page .anticipated-footer {
+        padding: 10px 30px 40px;
+        text-align: center;
+    }
+
+    .anticipated-page .anticipated-back-button {
+        display: inline-block;
+        background-color: #e8b957;
+        color: #10131a;
+        padding: 12px 25px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+        .anticipated-page .anticipated-back-button:hover {
+            background-color: #ffd47a;
+        }
+
+@media (max-width: 768px) {
+    .anticipated-page .anticipated-movie-card {
+        grid-template-columns: 1fr;
+    }
+
+    .anticipated-page .anticipated-poster {
+        max-width: 300px;
+        width: 100%;
+        margin: 20px auto 0;
+    }
+
+    .anticipated-page .anticipated-movie-list {
+        padding: 20px;
+    }
+
+    .anticipated-page .anticipated-movie-content {
+        padding: 20px;
+    }
+}
