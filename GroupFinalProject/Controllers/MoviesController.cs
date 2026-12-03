@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using GroupFinalProject.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace GroupFinalProject.Controllers
 {
@@ -15,10 +17,21 @@ namespace GroupFinalProject.Controllers
         }
 
 
-        [HttpGet("/Library")]
-        public IActionResult Library()
+        private readonly MovieContext _context;
+
+        public MoviesController(MovieContext context)
         {
-            return View();
+            _context = context;
+        }
+
+        [HttpGet("/Library")]
+        public async Task<IActionResult> Library()
+        {
+            var movies = await _context.Movies
+                .OrderBy(movie => movie.Title)
+                .ToListAsync();
+
+            return View(movies);
         }
 
 
