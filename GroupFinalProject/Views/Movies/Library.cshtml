@@ -34,9 +34,9 @@
                     {
                         <tr>
                             <th scope="row">@movie.Title</th>
-                            <td>@movie.Genre</td>
+                            <td>@(movie.Genre?.GenreName ?? "Unknown Genre")</td>
                             <td>@movie.ReleaseYear</td>
-                            <td>@movie.RuntimeMinutes min</td>
+                            <td>@movie.Runtime min</td>
                         </tr>
                     }
                 }

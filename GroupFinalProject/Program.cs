@@ -1,20 +1,32 @@
-using GroupFinalProject.Models;
+
 using Microsoft.EntityFrameworkCore;
+using GroupFinalProject.Data;
 
 var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddAuthorization();
+builder.Services.AddDbContext<MovieDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("MovieDatabase")
+    )
+    .UseSeeding((context, _) =>
+    {
+        MovieDataSeeder.Seed((MovieDbContext)context);
+    })
+);
 
-builder.Services.AddDbContext<MovieContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("MovieConnection")));
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider
+        .GetRequiredService<MovieDbContext>();
 
-// Configure the HTTP request pipeline.
+    context.Database.Migrate();
+}
+
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseExceptionHandler("/Home/Error");    
     app.UseHsts();
 }
 
@@ -29,6 +41,5 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
 
 app.Run();

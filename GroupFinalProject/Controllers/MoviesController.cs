@@ -1,4 +1,5 @@
-﻿using GroupFinalProject.Models;
+﻿using GroupFinalProject.Data;
+using GroupFinalProject.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -17,9 +18,9 @@ namespace GroupFinalProject.Controllers
         }
 
 
-        private readonly MovieContext _context;
+        private readonly MovieDbContext _context;
 
-        public MoviesController(MovieContext context)
+        public MoviesController(MovieDbContext context)
         {
             _context = context;
         }
@@ -28,6 +29,7 @@ namespace GroupFinalProject.Controllers
         public async Task<IActionResult> Library()
         {
             var movies = await _context.Movies
+                .Include(movie => movie.Genre)
                 .OrderBy(movie => movie.Title)
                 .ToListAsync();
 
